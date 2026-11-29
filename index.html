@@ -19,16 +19,29 @@ main{padding:22px 0 48px}.panel{background:var(--paper);border:1px solid var(--l
 .muted{color:var(--muted);font-size:13px}.issue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:10px}
 .issue{border:1px solid #d7aaaa;border-left:6px solid #b7352d;border-radius:12px;padding:12px;background:#fff7f6}.issue.owned{border-color:#83b58d;border-left-color:#278044;background:#effaf1}.issue.unreviewed{border-color:#d8d2c5;border-left-color:#aaa;background:#f7f6f2}.status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:30px;font-size:12px;font-weight:700}.status-owned{background:#d9f1df;color:#176b35}.status-missing{background:#f8dddd;color:#922b2b}.status-unreviewed{background:#e8e6e1;color:#57534e}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:white;cursor:pointer;font:inherit}.tab.active{background:var(--red);color:#fff;border-color:var(--red)}.list-table{width:100%;border-collapse:collapse;font-size:14px}.list-table th,.list-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}.list-table tr.owned-row{background:#effaf1}.list-table tr.missing-row{background:#fff7f6}.list-table tr.unreviewed-row{background:#f7f6f2}.list-table td:last-child{text-align:right}.year-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .issue-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.issue-head label{font-weight:700;display:flex;align-items:center;gap:9px}.issue input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}
-.issue-body{display:flex;gap:12px;margin-top:10px;align-items:center}.cover{width:68px;height:90px;object-fit:cover;border:1px solid var(--line);border-radius:5px;background:var(--soft);display:grid;place-items:center;color:#8c7b5e;font-size:26px;flex:none}
+.issue-body{display:flex;gap:12px;margin-top:10px;align-items:center}.cover{width:68px;height:90px;object-fit:contain;border:1px solid var(--line);border-radius:5px;background:var(--soft);display:grid;place-items:center;color:#8c7b5e;font-size:26px;flex:none}.cover-frame{position:relative;display:grid;place-items:center;width:68px;height:90px;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:var(--soft);text-decoration:none}.cover-frame .cover{position:absolute;inset:0;border:0;background:transparent}.cover-fallback{display:grid;place-items:center;width:100%;height:100%;color:#8c7b5e}.cover-fallback img,.cover-link img{width:100%;height:100%;object-fit:contain}.cover-fallback[hidden]{display:none}
 .issue-info{min-width:0;font-size:13px}.issue-info div{margin:3px 0}.condition{font-weight:600}.image-kind{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:20px;background:var(--soft);font-size:11px;color:var(--muted)}
+.cover-link{text-decoration:none;color:#8c7b5e}.cover-link:hover{background:#eee4d2}.catalog-link{display:block;margin-top:7px;color:var(--red);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .year-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:7px}.year-btn{border:1px solid var(--line);border-radius:9px;background:white;padding:8px;text-align:left;cursor:pointer}.year-btn.selected{border-color:var(--red);background:#fff3ef}.year-btn strong{display:block}.year-btn small{color:var(--muted)}
 .modal{position:fixed;inset:0;background:#211b16a6;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.dialog{background:var(--paper);border-radius:16px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}.dialog label{display:block;font-size:14px;margin:12px 0 5px}.dialog input[type=text],.dialog input[type=url],.dialog select,.dialog textarea{width:100%}.dialog textarea{min-height:90px}.dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}
+.auth-gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#30291fe8}.auth-gate[hidden]{display:none}.auth-card{width:min(420px,100%);padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0003}.auth-card h1{margin:0 0 8px;font-size:24px}.auth-card label{display:block;margin:12px 0 5px}.auth-card input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:9px}.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.auth-message{min-height:24px;margin:12px 0 0;color:var(--muted);font-size:14px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.toolbar .btn{flex:1}.panel{padding:13px}}
 </style>
 </head>
 <body>
-<header><div class="wrap brand"><div class="bear" aria-hidden="true">🐻</div><div><h1>Bamse – mitt samlarregister</h1><p>Håll koll på dina tidningar, årgång för årgång.</p></div></div></header>
+<div class="auth-gate" id="authGate">
+ <form class="auth-card" id="authForm">
+  <h1>Bamse – mitt samlarregister</h1>
+  <p class="muted">Sofia loggar in med sitt befintliga konto. För Ola: ange Olas e-postadress och välj ett nytt lösenord med minst 6 tecken innan du klickar på Skapa konto. Ett verifieringsmejl skickas då till honom.</p>
+  <label for="authEmail">E-post</label><input id="authEmail" type="email" autocomplete="username" required>
+  <label for="authPassword">Lösenord</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+  <div class="auth-actions"><button class="btn primary" id="signInBtn" type="submit">Logga in</button><button class="btn" id="createAccountBtn" type="button">Skapa konto</button><button class="btn" id="resetPasswordBtn" type="button">Glömt lösenord?</button><button class="btn primary" id="verifiedBtn" type="button" hidden>Jag har verifierat e-posten</button><button class="btn" id="resendVerifyBtn" type="button" hidden>Skicka verifieringslänk igen</button></div>
+  <p class="auth-message" id="authMessage" aria-live="polite">Logga in med ett av de två godkända kontona.</p>
+ </form>
+</div>
+<div id="appShell" hidden>
+<header><div class="wrap brand"><div class="bear" aria-hidden="true">🐻</div><div><h1>Bamse – mitt samlarregister</h1><p>Håll koll på Bamsetidningen från 1973, årgång för årgång.</p></div></div></header>
 <main class="wrap">
 <section class="panel">
  <div class="stats">
@@ -52,6 +65,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}
  <div style="display:flex;justify-content:space-between;margin-top:14px"><strong id="yearTitle">1973</strong><strong id="yearCount">0 / 12</strong></div>
  <div class="progress"><div id="yearBar"></div></div>
  <p class="muted" id="yearMeta"></p>
+ <p class="muted">Bamse blev veckoserie i Allers 1966. Den egna Bamsetidningen började i januari 1973. Tidigare Allers-nummer ingår inte i årgångslistan.</p>
 </section>
 <section class="panel">
  <div class="year-actions"><button class="btn primary" id="markAll">Markera alla som ägda</button><button class="btn" id="unmarkAll">Avmarkera alla i årgången</button></div>
@@ -76,13 +90,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}
  <div style="overflow:auto"><table class="list-table"><thead><tr><th>År</th><th>Nr</th><th>Status</th><th>Skick</th></tr></thead><tbody id="listRows"></tbody></table></div>
 </section>
 <section class="panel">
- <h2 style="font-size:19px;margin:0 0 8px">Säkerhetskopia</h2>
- <p class="muted">Uppgifterna sparas i den här webbläsaren. Exportera en säkerhetskopia regelbundet. Importera den om du byter webbläsare eller dator.</p>
- <div class="toolbar"><button class="btn primary" id="exportBtn">Exportera register</button><button class="btn" id="importBtn">Importera register</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
- <p class="muted" id="saveStatus" aria-live="polite">Lokal lagring är aktiverad.</p>
+ <h2 style="font-size:19px;margin:0 0 8px">Molnsparning och säkerhetskopia</h2>
+ <p class="muted">Ändringar synkas automatiskt mellan era två konton. Du kan också exportera en separat säkerhetskopia.</p>
+ <div class="toolbar"><button class="btn primary" id="exportBtn">Exportera säkerhetskopia</button><button class="btn" id="importBtn">Importera register</button><button class="btn" id="signOutBtn">Logga ut</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+ <p class="muted" id="saveStatus" aria-live="polite">Molnsparning aktiv.</p>
 </section>
-<footer>Samlarregister för svenska Bamse · Originalomslag visas endast när en verifierad och tillåten bildkälla finns.</footer>
+<footer>Omslagsminiatyrer laddas från <a href="https://www.seriesam.com/guide/bamse.htm" target="_blank" rel="noopener noreferrer">Seriesams Guide</a> för privat bruk med källangivelse. Fler omslag kan öppnas hos <a href="https://www.seriekatalogen.se/magazine/bamse-varldens-starkaste-bjorn/covers" target="_blank" rel="noopener noreferrer">Seriekatalogen</a> och <a href="https://www.tidningsarkivet.se/bamse/" target="_blank" rel="noopener noreferrer">Tidningsarkivet</a>.</footer>
 </main>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="dialog">
   <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modalTitle" style="margin:0;font-size:20px">Redigera tidning</h2><button class="btn" id="closeModal" aria-label="Stäng">✕</button></div>
@@ -102,35 +117,79 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}
   <div class="dialog-actions"><button class="btn" id="removeImage">Ta bort bild</button><button class="btn primary" id="saveIssue">Spara</button></div>
  </div>
 </div>
-<script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, reload } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDocsFromServer, onSnapshot, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const firebaseConfig={apiKey:'AIzaSyAL06zzEXkCVz8lJl3eAqWGW7_1X7AgOF4',authDomain:'vavstugen-kvarnhuset.firebaseapp.com',projectId:'vavstugen-kvarnhuset',storageBucket:'vavstugen-kvarnhuset.firebasestorage.app',messagingSenderId:'710111232338',appId:'1:710111232338:web:ffe314951c7bc82f047a8b',measurementId:'G-XZKPVLPS7Q'};
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
+const firebaseApp=initializeApp(firebaseConfig),auth=getAuth(firebaseApp);
+let db;try{db=initializeFirestore(firebaseApp,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});}catch{db=getFirestore(firebaseApp);}
+const approvedEmailHashes=new Set(['b83dd93b2a6b06fff1cfc783715e777d6f64c5233eb64e698627ab81c1b3a1e0','5bf9e0bfab24eb4e2a7332850906e96c1ca1572a8777a33450a74d928be6ffdd']);
+async function isApprovedEmail(email){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email.trim().toLowerCase()));return approvedEmailHashes.has(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join(''));}
 const years=Array.from({length:54},(_,i)=>1973+i);
 const verifiedCounts={1973:12,1974:12,1975:12,1976:10,1977:12,1978:12,1979:9,1980:10,1981:8,1982:12,1983:12,1984:12,1985:12,1986:12,1987:12,1988:12,1989:12,1990:12,1991:12,1992:12,1993:13,1994:13,1995:13,1996:13,1997:13,1998:13};
 const issueCount=y=>verifiedCounts[y]??(y===1999?13:y<=2019?18:20);
 const yearIsVerified=y=>Object.prototype.hasOwnProperty.call(verifiedCounts,y);
 const planned=years.reduce((s,y)=>s+issueCount(y),0);
 const STORE='bamse-samlarregister-v1';
-let records={},year=1973,editing=null,imageData=null;
+let records={},year=1973,editing=null,imageData=null,currentUser=null,cloudReady=false,cloudConnecting=false,cloudUnsubscribe=null,lastCloudRecords={},cloudSyncTimer=null,cloudSyncRunning=false,cloudSyncQueued=false;
 try{records=JSON.parse(localStorage.getItem(STORE)||'{}');if(!records||Array.isArray(records)||typeof records!=='object')records={};}catch{records={};}
 const id=(y,n)=>`${y}-${n}`,record=(y,n)=>records[id(y,n)]||{};
 const isOwned=(y,n)=>!!record(y,n).owned;
 const ownedInYear=y=>Array.from({length:issueCount(y)},(_,i)=>i+1).filter(n=>isOwned(y,n)).length;
 const ownedTotal=()=>years.reduce((s,y)=>s+ownedInYear(y),0);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(records));$('saveStatus').textContent='✓ Sparat automatiskt i den här webbläsaren.';}catch{$('saveStatus').textContent='Kunde inte spara. Exportera registret och kontrollera webbläsarens lagringsutrymme.';}}
+function saveLocal(){try{localStorage.setItem(STORE,JSON.stringify(records));return true;}catch{return false;}}
+const sameValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function persist(){const localSaved=saveLocal();if(!localSaved){$('saveStatus').textContent='Kunde inte spara lokalt; molnsynkronisering försöker ändå.';}else if(cloudReady){$('saveStatus').textContent='Sparar ändringen i Firestore…';scheduleCloudSync();}else{$('saveStatus').textContent='Sparat lokalt. Väntar på molnanslutning.';}}
+function scheduleCloudSync(){if(!cloudReady)return;clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(syncCloudRecords,220);}
+async function syncCloudRecords(){
+ if(!cloudReady||!currentUser)return;if(cloudSyncRunning){cloudSyncQueued=true;return;}cloudSyncRunning=true;
+ try{do{cloudSyncQueued=false;const desired=JSON.parse(JSON.stringify(records)),writes=[];for(const [key,value] of Object.entries(desired)){if(!Object.prototype.hasOwnProperty.call(lastCloudRecords,key)||!sameValue(value,lastCloudRecords[key]))writes.push(setDoc(doc(db,'bamseRecords',key),value));}for(const key of Object.keys(lastCloudRecords)){if(!Object.prototype.hasOwnProperty.call(desired,key))writes.push(deleteDoc(doc(db,'bamseRecords',key)));}await Promise.all(writes);lastCloudRecords=desired;if(!sameValue(records,desired))cloudSyncQueued=true;}while(cloudSyncQueued);$('saveStatus').textContent='✓ Sparat och synkat i Firestore.';}
+ catch(e){$('saveStatus').textContent='Ändringen finns lokalt men kunde inte synkas. Kontrollera anslutningen och försök igen.';console.error('Firestore sync failed',e);}
+ finally{cloudSyncRunning=false;if(cloudSyncQueued)scheduleCloudSync();}
+}
+function setAuthMode(mode,message){
+ const verify=mode==='verify',loading=mode==='loading';$('authGate').hidden=false;$('appShell').hidden=true;$('authMessage').textContent=message||'';
+ $('authEmail').hidden=verify||loading;$('authPassword').hidden=verify||loading;document.querySelector('label[for="authEmail"]').hidden=verify||loading;document.querySelector('label[for="authPassword"]').hidden=verify||loading;
+ $('signInBtn').hidden=verify||loading;$('createAccountBtn').hidden=verify||loading;$('resetPasswordBtn').hidden=verify||loading;$('verifiedBtn').hidden=!verify;$('resendVerifyBtn').hidden=!verify;
+}
+function authErrorMessage(e){const c=e?.code||'';if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'E-postadressen eller lösenordet stämmer inte. Prova glömt lösenord om du behöver återställa det.';if(c.includes('email-already-in-use'))return 'Kontot finns redan. Logga in eller välj Glömt lösenord.';if(c.includes('weak-password'))return 'Välj ett lösenord med minst 6 tecken.';if(c.includes('operation-not-allowed'))return 'E-post och lösenord är inte aktiverat i Firebase Authentication ännu.';if(c.includes('network-request-failed'))return 'Ingen kontakt med Firebase. Kontrollera internetanslutningen.';return 'Det gick inte att slutföra åtgärden. Försök igen.';}
+function saveLocalSilently(){try{localStorage.setItem(STORE,JSON.stringify(records));}catch{}}
+async function connectToCloud(user){
+ if(currentUser?.uid===user.uid&&(cloudReady||cloudConnecting))return;currentUser=user;cloudReady=false;cloudConnecting=true;setAuthMode('loading','Hämtar samlingen från Firestore…');
+ try{
+  if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null;}
+  const ref=collection(db,'bamseRecords'),snapshot=await getDocsFromServer(ref),remote={};snapshot.forEach(item=>remote[item.id]=item.data());const local={...records};
+  const missing=Object.entries(local).filter(([key])=>!Object.prototype.hasOwnProperty.call(remote,key));
+  await Promise.all(missing.map(([key,value])=>setDoc(doc(db,'bamseRecords',key),value)));
+  records={...local,...remote};for(const [key,value] of missing)records[key]=value;lastCloudRecords={...records};cloudReady=true;saveLocalSilently();$('appShell').hidden=false;$('authGate').hidden=true;render();$('saveStatus').textContent=missing.length?'✓ Äldre uppgifter har sparats i Firestore.':'✓ Samlingen är synkad med Firestore.';
+  cloudUnsubscribe=onSnapshot(ref,snap=>{const incoming={};snap.forEach(item=>incoming[item.id]=item.data());const current=records,previous=lastCloudRecords,merged={...incoming};let localChanges=false;const keys=new Set([...Object.keys(current),...Object.keys(previous)]);for(const key of keys){const hasCurrent=Object.prototype.hasOwnProperty.call(current,key),hadPrevious=Object.prototype.hasOwnProperty.call(previous,key),changed=hasCurrent!==hadPrevious||(hasCurrent&&!sameValue(current[key],previous[key])),hasIncoming=Object.prototype.hasOwnProperty.call(incoming,key),sameIncoming=hasCurrent===hasIncoming&&(!hasCurrent||sameValue(current[key],incoming[key]));if(changed&&!sameIncoming){localChanges=true;if(hasCurrent)merged[key]=current[key];else delete merged[key];}}records=merged;lastCloudRecords=incoming;saveLocalSilently();render();if(localChanges)scheduleCloudSync();else if(!cloudSyncRunning)$('saveStatus').textContent='✓ Samlingen är synkad med Firestore.';},e=>{$('saveStatus').textContent='Kunde inte läsa Firestore. Dina lokala uppgifter är kvar.';console.error('Firestore listener failed',e);});
+ }catch(e){cloudReady=false;$('appShell').hidden=true;const message=`Kunde inte läsa Firestore. Dina uppgifter i den här webbläsaren är kvar. ${authErrorMessage(e)}`;authNotice=message;console.error('Firestore connection failed',e);try{await signOut(auth);}catch{}setAuthMode('login',message);authNotice='';}
+ finally{cloudConnecting=false;}
+}
 function renderStats(){const o=ownedTotal(),pct=Math.round(o/planned*100);$('ownedTotal').textContent=o;$('missingTotal').textContent=planned-o;$('completeYears').textContent=years.filter(y=>ownedInYear(y)===issueCount(y)).length;$('completion').textContent=pct+' %';$('overallBar').style.width=pct+'%';$('overallText').textContent=`${o} av ${planned} poster registrerade som ägda. Årtal 1973–1998 är kontrollerade mot Seriesams Guide; senare år är preliminära.`;}
 function renderYears(){
  $('yearSelect').innerHTML=years.map(y=>`<option value="${y}" ${y===year?'selected':''}>${y} (${issueCount(y)} nr)</option>`).join('');
  $('yearGrid').innerHTML=years.map(y=>{const o=ownedInYear(y),c=issueCount(y);return `<button class="year-btn ${y===year?'selected':''}" data-year="${y}"><strong>${y}</strong><small>${o}/${c} ägs</small></button>`;}).join('');
 }
-function catalogCoverUrl(y,n){
- // Visa inte en påhittad bild som om den hörde till ett verkligt nummer.
- return null;
+function catalogUrl(y){
+ if(y<=2021)return `https://www.seriesam.com/cgi-bin/guide?covers=ON&s=Bamse+%28${y}%29`;
+ return `https://www.seriekatalogen.se/magazine/bamse-varldens-starkaste-bjorn/covers?page=${y<=2024?12:13}`;
 }
+function seriesamCoverUrl(y,n){
+ return y<=2022?`https://www.seriesam.com/pc/bamse${y}${n}.jpg`:'';
+}
+function catalogLinkLabel(y){
+ return y<=2021?`Se omslagen för ${y} hos Seriesam ↗`:'Öppna omslagsgalleriet hos Seriekatalogen ↗';
+}
+function archiveYearUrl(y){return `https://www.tidningsarkivet.se/bamse/${y}/`;}
+function magazineIcon(){return '<img src="assets/bamse-placeholder.jpg" alt="Bamseillustration" loading="lazy">';}
 function imageKindLabel(d){
- if(!d.image)return 'Omslagsbild saknas – ej verifierad';
+ if(!d.image)return 'Egen omslagsbild saknas';
  return d.imageKind==='ai'?'AI-illustration':d.imageKind==='catalog'?'Originalomslag':'Eget foto';
 }
 function renderIssues(){
@@ -138,7 +197,7 @@ function renderIssues(){
  $('yearTitle').textContent=year;$('yearCount').textContent=`${o} / ${count}`;$('yearBar').style.width=(o/count*100)+'%';
  $('yearMeta').textContent=yearIsVerified(year)?`${count} utgivna nummer enligt Seriesams Guide (kontrollerad årgång).`:`${count} preliminära poster. Den här årgången behöver kontrolleras mot Seriekatalogen innan registret kan betraktas som komplett.`;
  const nums=Array.from({length:count},(_,i)=>i+1).filter(n=>filter==='all'||(filter==='owned'?isOwned(year,n):(!isOwned(year,n))));
- $('issues').innerHTML=nums.map(n=>{const d=record(year,n),cover=d.image||catalogCoverUrl(year,n),isPlaceholder=!d.image;const state=d.owned?'owned':(d.reviewed?'missing':'unreviewed');const stateLabel=d.owned?'✓ Äger':(d.reviewed?'Saknar':'Ej bedömd');return `<article class="issue ${state}"><div class="issue-head"><label><input type="checkbox" data-check="${n}" ${d.owned?'checked':''}> Nummer ${n}</label><span class="status-pill status-${state}">${stateLabel}</span><button class="btn" data-edit="${n}">Redigera</button></div><div class="issue-body">${cover?`<img class="cover" src="${esc(cover)}" alt="Omslag Bamse ${year} nummer ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="cover" style="display:none" aria-label="Omslagsbild saknas">📖</div>`:'<div class="cover" aria-label="Omslagsbild saknas">📖</div>'}<div class="issue-info"><div>${d.owned?'✓ I min samling':(d.reviewed?'Saknas i samlingen':'Inte registrerad ännu')}</div><div class="condition">${esc(d.condition||'Skick ej bedömt')}</div><div class="muted">${d.notes?'Anteckning finns':'Ingen anteckning'}</div><span class="image-kind">${esc(imageKindLabel(d))}</span></div></div></article>`;}).join('')||'<p class="muted">Inga nummer i den här vyn.</p>';
+ $('issues').innerHTML=nums.map(n=>{const d=record(year,n),cover=d.image,catalog=catalogUrl(year),archive=archiveYearUrl(year),seriesamCover=seriesamCoverUrl(year,n);const state=d.owned?'owned':(d.reviewed?'missing':'unreviewed');const stateLabel=d.owned?'✓ Äger':(d.reviewed?'Saknar':'Ej bedömd');const coverMarkup=cover?`<img class="cover" src="${esc(cover)}" alt="Omslag Bamse ${year} nummer ${n}" loading="lazy">`:seriesamCover?`<a class="cover-frame" href="${catalog}" target="_blank" rel="noopener noreferrer" aria-label="Öppna omslagskatalogen för Bamse ${year} nummer ${n}"><img class="cover" src="${seriesamCover}" alt="Omslag Bamse ${year} nummer ${n}, källa Seriesam" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cover-fallback" hidden>${magazineIcon()}</span></a>`:`<a class="cover cover-link" href="${catalog}" target="_blank" rel="noopener noreferrer" aria-label="Öppna omslagskatalogen för årgång ${year}">${magazineIcon()}</a>`;return `<article class="issue ${state}"><div class="issue-head"><label><input type="checkbox" data-check="${n}" ${d.owned?'checked':''}> Nummer ${n}</label><span class="status-pill status-${state}">${stateLabel}</span><button class="btn" data-edit="${n}">Redigera</button></div><div class="issue-body">${coverMarkup}<div class="issue-info"><div>${d.owned?'✓ I min samling':(d.reviewed?'Saknas i samlingen':'Inte registrerad ännu')}</div><div class="condition">${esc(d.condition||'Skick ej bedömt')}</div><div class="muted">${d.notes?'Anteckning finns':'Ingen anteckning'}</div><span class="image-kind">${esc(imageKindLabel(d))}</span><a class="catalog-link" href="${catalog}" target="_blank" rel="noopener noreferrer">${catalogLinkLabel(year)}</a>${year>=2005?`<a class="catalog-link" href="${archive}" target="_blank" rel="noopener noreferrer">Fler omslag hos Tidningsarkivet ↗</a>`:""}</div></div></article>`;}).join('')||'<p class="muted">Inga nummer i den här vyn.</p>';
 }
 function renderList(){
  const yf=$('listYear').value, f=$('listFilter').value, rows=[];let own=0,miss=0,unrev=0;
@@ -168,6 +227,14 @@ $('saveIssue').onclick=()=>{if(editing===null)return;const old=record(year,editi
 $('exportBtn').onclick=()=>{const payload={format:'Bamse samlarregister',version:1,exported:new Date().toISOString(),data:records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bamse-samlarregister-backup.json';a.click();URL.revokeObjectURL(url);};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),incoming=obj.data||obj;if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw Error();if(!confirm('Importera säkerhetskopian? Uppgifter med samma år och nummer ersätts.'))return;for(const [k,v] of Object.entries(incoming)){if(/^(19[7-9]\d|20[0-2]\d)-(?:[1-9]|1\d|20)$/.test(k)&&v&&typeof v==='object')records[k]=v;}persist();render();alert('Importen är klar.');}catch{alert('Filen kunde inte läsas. Välj en exporterad Bamse-säkerhetskopia.');}e.target.value='';};
+let authNotice='';
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;if(!await isApprovedEmail(email)){setAuthMode('login','Den e-postadressen har inte åtkomst till Bamseregistret.');return;}try{await signInWithEmailAndPassword(auth,email,password);}catch(err){setAuthMode('login',authErrorMessage(err));}});
+$('createAccountBtn').onclick=async()=>{const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;if(!await isApprovedEmail(email)){setAuthMode('login','Endast de två godkända e-postadresserna kan skapa konto.');return;}if(password.length<6){setAuthMode('login','Ange ett lösenord med minst 6 tecken.');return;}try{const credential=await createUserWithEmailAndPassword(auth,email,password);await sendEmailVerification(credential.user);setAuthMode('verify','Konto skapat. Öppna verifieringsmejlet, klicka på länken och kom sedan tillbaka hit.');}catch(err){setAuthMode('login',authErrorMessage(err));}};
+$('resetPasswordBtn').onclick=async()=>{const email=$('authEmail').value.trim().toLowerCase();if(!await isApprovedEmail(email)){setAuthMode('login','Skriv in en av de godkända e-postadresserna först.');return;}try{await sendPasswordResetEmail(auth,email);setAuthMode('login','Länk för att återställa lösenordet har skickats till e-posten.');}catch(err){setAuthMode('login',authErrorMessage(err));}};
+$('resendVerifyBtn').onclick=async()=>{try{if(auth.currentUser)await sendEmailVerification(auth.currentUser);$('authMessage').textContent='Verifieringslänken har skickats igen.';}catch(err){$('authMessage').textContent=authErrorMessage(err);}};
+$('verifiedBtn').onclick=async()=>{try{const user=auth.currentUser;if(!user)return;await reload(user);if(auth.currentUser?.emailVerified)await connectToCloud(auth.currentUser);else $('authMessage').textContent='E-posten är inte verifierad ännu. Öppna länken i verifieringsmejlet och försök igen.';}catch(err){$('authMessage').textContent=authErrorMessage(err);}};
+$('signOutBtn').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{if(!user){if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null;}currentUser=null;cloudReady=false;lastCloudRecords={};$('appShell').hidden=true;setAuthMode('login',authNotice||'Logga in med ett av de två godkända kontona.');authNotice='';return;}if(!await isApprovedEmail(user.email||'')){authNotice='Den här e-postadressen har inte åtkomst till Bamseregistret.';await signOut(auth);return;}currentUser=user;if(!user.emailVerified){cloudReady=false;setAuthMode('verify','Verifiera e-postadressen via länken som skickades dit. När du är klar väljer du ”Jag har verifierat e-posten”.');return;}await connectToCloud(user);});
 render();
 })();
 </script>

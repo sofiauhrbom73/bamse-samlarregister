@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "targets": {
+    "vavstugen-kvarnhuset": {
+      "hosting": {
+        "bamse-samlarregister": [
+          "bamse-samlarregister"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
