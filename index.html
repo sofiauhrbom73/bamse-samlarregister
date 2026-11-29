@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 header{background:#f3e3bd;border-bottom:1px solid #e2d1a8;padding:22px 16px}
 .wrap{max-width:1050px;margin:auto;padding:0 16px}
-.brand{display:flex;align-items:center;gap:14px}.bear{font-size:42px}.brand h1{font-size:clamp(22px,4vw,32px);margin:0}.brand p{margin:3px 0 0;color:#675b47}
+.brand{display:flex;align-items:center;gap:14px}.bear{width:64px;height:64px;object-fit:contain;border-radius:14px;flex:none}.brand h1{font-size:clamp(22px,4vw,32px);margin:0}.brand p{margin:3px 0 0;color:#675b47}
 main{padding:22px 0 48px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px #60451a0a}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
 .progress{height:10px;background:var(--soft);border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--green);width:0}
@@ -27,6 +27,47 @@ main{padding:22px 0 48px}.panel{background:var(--paper);border:1px solid var(--l
 footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}
 .auth-gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#30291fe8}.auth-gate[hidden]{display:none}.auth-card{width:min(420px,100%);padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0003}.auth-card h1{margin:0 0 8px;font-size:24px}.auth-card label{display:block;margin:12px 0 5px}.auth-card input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:9px}.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.auth-message{min-height:24px;margin:12px 0 0;color:var(--muted);font-size:14px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.toolbar .btn{flex:1}.panel{padding:13px}}
+/* Varm, lekfull stil med färger från Bamsebilden */
+.stat-action{width:100%;padding:12px 14px;text-align:left;color:inherit;font:inherit;cursor:pointer;border:1px solid #efdda9;border-radius:15px;background:linear-gradient(145deg,#fff8dc,#fffdf6)}.stat-action:hover{transform:translateY(-2px);box-shadow:0 6px 14px #73501b24;border-color:#dfbf63}.stat-action:focus-visible{outline:3px solid #e7b729;outline-offset:3px}
+:root{--bg:#fff7df;--paper:#fffdf5;--ink:#392b25;--muted:#75685d;--line:#eddbad;--red:#c63d32;--gold:#f4c542;--green:#43824f;--soft:#fff0bf;--sky:#d9eff9}
+body{background:radial-gradient(ellipse at 8% 8%,#fff0bb80 0 11%,transparent 12%),linear-gradient(180deg,#fff8e3 0%,#fffdf6 44%,#f8f5ea 100%);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.55}
+header{background:linear-gradient(115deg,#ffe07a,#ffd04f 56%,#ffe78e);border-bottom:4px solid #e9b935;box-shadow:0 3px 0 #a86f1930}
+.brand h1{font-family:Georgia,"Trebuchet MS",serif;font-weight:800;letter-spacing:.01em;color:#9d302b;text-shadow:0 1px 0 #fff3c1}
+.brand p{color:#59452d;font-weight:600}
+main{padding-top:26px}
+.panel{background:linear-gradient(145deg,#fffefa,#fffaf0);border:1px solid #ecd9a8;border-radius:20px;padding:18px;box-shadow:0 5px 14px #68461410,0 1px 2px #6846140b}
+.panel h2{font-family:Georgia,"Trebuchet MS",serif;color:#743d2c;letter-spacing:.01em}
+.stat{padding:12px 14px;border:1px solid #efdda9;border-radius:15px;background:linear-gradient(145deg,#fff8dc,#fffdf6)}
+.stat strong{color:#a9362e;font-family:Georgia,serif;font-size:27px}
+.stat span{font-size:12px;font-weight:700;letter-spacing:.025em;text-transform:uppercase;color:#776248}
+.progress{height:12px;border:2px solid #fff;border-radius:99px;background:#f0e5c9;box-shadow:inset 0 1px 2px #5d431c20}
+.progress div{background:linear-gradient(90deg,#62a85d,#39824c);border-radius:99px}
+.btn,.tab,.year-btn{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+.btn{border:1px solid #e5cd91;border-radius:12px;background:#fffdf5;font-weight:700;box-shadow:0 2px 0 #b58b3b22}
+.btn:hover,.tab:hover,.year-btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px #73501b1a}
+.btn.primary{background:linear-gradient(180deg,#d94e3e,#bd342d);border-color:#ad2c27;color:#fff;box-shadow:0 3px 0 #8c251f}
+.btn.primary:hover{background:linear-gradient(180deg,#e05b48,#c33a30)}
+.btn:active,.tab:active,.year-btn:active{transform:translateY(0)}
+.btn:focus-visible,.tab:focus-visible,.year-btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e7b729;outline-offset:3px}
+.toolbar select,.toolbar input,.field,textarea,.auth-card input{border-color:#e6d5ac;border-radius:11px;background:#fffefa}
+.tabs{gap:10px}.tab{border:1px solid #e8d6aa;border-radius:13px;background:#fffdf7;font-weight:700;color:#66503b}
+.tab.active{background:linear-gradient(180deg,#d94e3e,#bd342d);border-color:#ad2c27;color:white;box-shadow:0 3px 0 #8c251f}
+.issue{border-radius:16px;background:linear-gradient(145deg,#fff8f5,#fffdf9);box-shadow:0 2px 7px #77382c0b}
+.issue.owned{background:linear-gradient(145deg,#edf9ec,#fbfff8);border-color:#9bc999;border-left-color:#47884e}
+.issue.unreviewed{background:linear-gradient(145deg,#f7f5ef,#fffdfa);border-color:#ded8c7}
+.issue-head label{font-weight:800;color:#49372d}
+.status-pill{padding:4px 10px;font-size:12px;letter-spacing:.01em}
+.status-owned{background:#dff2dc;color:#286337}.status-missing{background:#fbe3df;color:#97342c}.status-unreviewed{background:#eeece5;color:#625b50}
+.year-btn{border:1px solid #ead8ac;border-radius:12px;background:#fffdf6;box-shadow:0 2px 4px #73501b0b}
+.year-btn strong{color:#773d2c}.year-btn.selected{border:2px solid #d64a39;background:#fff0c7;box-shadow:0 0 0 3px #f2cb5740}
+.year-btn small{font-weight:600}
+.catalog-link{color:#a8322b;font-weight:700;text-decoration-thickness:1.5px}
+.image-kind{border:1px solid #eedcaa;background:#fff3d2;border-radius:99px;padding:3px 9px;font-weight:600}
+.dialog,.auth-card{border:1px solid #edd8a0;border-radius:20px;box-shadow:0 14px 44px #32231635}
+.dialog h2,.auth-card h1{font-family:Georgia,"Trebuchet MS",serif;color:#8e332b}
+.auth-gate{background:#422e20d9;backdrop-filter:blur(3px)}
+.auth-message{color:#655743}
+@media(max-width:600px){header{padding:17px 12px}.bear{width:56px;height:56px}.panel{border-radius:17px;padding:14px}.stat{padding:10px}.stat strong{font-size:24px}.year-btn{padding:9px 7px}}
 </style>
 </head>
 <body>
@@ -41,14 +82,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}
  </form>
 </div>
 <div id="appShell" hidden>
-<header><div class="wrap brand"><div class="bear" aria-hidden="true">🐻</div><div><h1>Bamse – mitt samlarregister</h1><p>Håll koll på Bamsetidningen från 1973, årgång för årgång.</p></div></div></header>
+<header><div class="wrap brand"><img class="bear" src="assets/bamse-placeholder.jpg" alt="Bamse"><div><h1>Bamse – mitt samlarregister</h1><p>Håll koll på Bamsetidningen från 1973, årgång för årgång.</p></div></div></header>
 <main class="wrap">
 <section class="panel">
  <div class="stats">
-  <div class="stat"><strong id="ownedTotal">0</strong><span>Tidningar i samlingen</span></div>
-  <div class="stat"><strong id="missingTotal">829</strong><span>Ej ägda nummer</span></div>
-  <div class="stat"><strong id="completeYears">0</strong><span>Kompletta årgångar</span></div>
-  <div class="stat"><strong id="completion">0 %</strong><span>Av registrerade katalogposter</span></div>
+  <button type="button" class="stat stat-action" data-summary="owned"><strong id="ownedTotal">0</strong><span>Tidningar i samlingen</span></button>
+  <button type="button" class="stat stat-action" data-summary="notOwned"><strong id="missingTotal">829</strong><span>Ej ägda nummer</span></button>
+  <button type="button" class="stat stat-action" data-summary="complete"><strong id="completeYears">0</strong><span>Kompletta årgångar</span></button>
+  <button type="button" class="stat stat-action" data-summary="all"><strong id="completion">0 %</strong><span>Av registrerade katalogposter</span></button>
  </div>
  <div class="progress"><div id="overallBar"></div></div>
  <p class="muted" id="overallText">0 av 829 nummer registrerade som ägda.</p>
@@ -62,7 +103,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}
   <select id="yearSelect" aria-label="Välj år"></select>
   <button class="btn" id="nextYear" aria-label="Nästa år">→</button>
  </div>
- <div style="display:flex;justify-content:space-between;margin-top:14px"><strong id="yearTitle">1973</strong><strong id="yearCount">0 / 12</strong></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px"><strong><span id="yearTitle">1973</span> <span id="yearCount">0 / 12</span></strong><button class="btn" id="backToOverview">Tillbaka till årgångsöversikten</button></div>
  <div class="progress"><div id="yearBar"></div></div>
  <p class="muted" id="yearMeta"></p>
  <p class="muted">Bamse blev veckoserie i Allers 1966. Den egna Bamsetidningen började i januari 1973. Tidigare Allers-nummer ingår inte i årgångslistan.</p>
@@ -85,7 +126,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}
 <section class="panel" id="listView" hidden>
  <h2 style="font-size:19px;margin:0 0 8px">Alla tidningar – min samling</h2>
  <p class="muted">Grönt = äger, rött = saknar, grått = ej bedömt. Du kan filtrera och se status för varje år och nummer.</p>
- <div class="toolbar" style="margin:12px 0"><select id="listYear"><option value="all">Alla år</option></select><select id="listFilter"><option value="all">Alla statusar</option><option value="owned">Jag äger</option><option value="missing">Saknas</option><option value="unreviewed">Ej bedömd</option></select><button class="btn" id="printList">Skriv ut listan</button></div>
+ <div class="toolbar" style="margin:12px 0"><select id="listYear"><option value="all">Alla år</option><option value="complete">Kompletta årgångar</option></select><select id="listFilter"><option value="all">Alla statusar</option><option value="owned">Jag äger</option><option value="notOwned">Ej ägda</option><option value="missing">Saknas (bedömda)</option><option value="unreviewed">Ej bedömd</option></select><button class="btn" id="printList">Skriv ut listan</button></div>
  <div class="stats" style="margin:12px 0"><div class="stat"><strong id="listOwned">0</strong><span>Äger</span></div><div class="stat"><strong id="listMissing">0</strong><span>Saknar</span></div><div class="stat"><strong id="listUnreviewed">0</strong><span>Ej bedömd</span></div><div class="stat"><strong id="listShown">0</strong><span>Visas</span></div></div>
  <div style="overflow:auto"><table class="list-table"><thead><tr><th>År</th><th>Nr</th><th>Status</th><th>Skick</th></tr></thead><tbody id="listRows"></tbody></table></div>
 </section>
@@ -201,16 +242,18 @@ function renderIssues(){
 }
 function renderList(){
  const yf=$('listYear').value, f=$('listFilter').value, rows=[];let own=0,miss=0,unrev=0;
- for(const y of years){if(yf!=='all'&&+yf!==y)continue;for(let n=1;n<=issueCount(y);n++){const d=record(y,n),state=d.owned?'owned':(d.reviewed?'missing':'unreviewed');if(state==='owned')own++;else if(state==='missing')miss++;else unrev++;if(f==='all'||f===state)rows.push({y,n,d,state});}}
+ for(const y of years){if(yf==='complete'&&ownedInYear(y)!==issueCount(y))continue;if(yf!=='all'&&yf!=='complete'&&+yf!==y)continue;for(let n=1;n<=issueCount(y);n++){const d=record(y,n),state=d.owned?'owned':(d.reviewed?'missing':'unreviewed');if(state==='owned')own++;else if(state==='missing')miss++;else unrev++;if(f==='all'||f===state||(f==='notOwned'&&state!=='owned'))rows.push({y,n,d,state});}}
  $('listOwned').textContent=own;$('listMissing').textContent=miss;$('listUnreviewed').textContent=unrev;$('listShown').textContent=rows.length;
  $('listRows').innerHTML=rows.map(({y,n,d,state})=>`<tr class="${state}-row"><td>${y}</td><td>${n}</td><td><span class="status-pill status-${state}">${state==='owned'?'✓ Äger':state==='missing'?'Saknar':'Ej bedömd'}</span></td><td>${esc(d.condition||'–')}</td></tr>`).join('')||'<tr><td colspan="4">Inga tidningar matchar filtret.</td></tr>';
 }
 function setView(which){const list=which==='list';$('yearView').hidden=list;$('listView').hidden=!list;$('tabYear').classList.toggle('active',!list);$('tabList').classList.toggle('active',list);$('tabYear').setAttribute('aria-selected',String(!list));$('tabList').setAttribute('aria-selected',String(list));if(list)renderList();}
+function showSummaryList(filter,yearFilter='all'){ $('listFilter').value=filter;$('listYear').value=yearFilter;setView('list');$('listView').scrollIntoView({behavior:'smooth',block:'start'});}
 function render(){renderStats();renderYears();renderIssues();renderList();}
 function openEditor(n){editing=n;const d=record(year,n);imageData=d.image||null;$('modalTitle').textContent=`Bamse ${year} · Nummer ${n}`;$('ownedCheck').checked=!!d.owned;$('condition').value=d.condition||'';$('notes').value=d.notes||'';$('imageKind').value=d.imageKind||(d.image?'own':'own');$('imageFile').value='';$('imageUrl').value=d.image&&/^https?:/.test(d.image)?d.image:'';showImage();$('modal').classList.add('open');}
 function showImage(){const p=$('imagePreview');p.innerHTML=imageData?`<img src="${esc(imageData)}" alt="Förhandsvisning av omslag" style="max-width:120px;max-height:160px;object-fit:contain;border:1px solid var(--line);border-radius:6px">`:'<span class="muted">Ingen bild vald.</span>';}
 function closeEditor(){$('modal').classList.remove('open');editing=null;}
-$('tabYear').onclick=()=>setView('year');$('tabList').onclick=()=>setView('list');$('listYear').innerHTML='<option value="all">Alla år</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');$('listYear').onchange=renderList;$('listFilter').onchange=renderList;$('printList').onclick=()=>window.print();
+$('tabYear').onclick=()=>setView('year');$('tabList').onclick=()=>setView('list');
+document.querySelectorAll('[data-summary]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.summary;if(key==='owned')showSummaryList('owned');else if(key==='notOwned')showSummaryList('notOwned');else if(key==='complete')showSummaryList('all','complete');else showSummaryList('all');}));$('listYear').innerHTML='<option value="all">Alla år</option><option value="complete">Kompletta årgångar</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');$('listYear').onchange=renderList;$('listFilter').onchange=renderList;$('printList').onclick=()=>window.print();
 $('markAll').onclick=()=>{if(!confirm(`Markera alla ${issueCount(year)} nummer från ${year} som ägda?`))return;for(let n=1;n<=issueCount(year);n++)records[id(year,n)]={...record(year,n),owned:true,reviewed:true};persist();render();};$('unmarkAll').onclick=()=>{if(!confirm(`Avmarkera alla ${issueCount(year)} nummer från ${year}? De sätts till saknade.`))return;for(let n=1;n<=issueCount(year);n++)records[id(year,n)]={...record(year,n),owned:false,reviewed:true};persist();render();};
 $('yearSelect').addEventListener('change',e=>{year=+e.target.value;render();});
 $('prevYear').onclick=()=>{year=Math.max(1973,year-1);render();};
@@ -218,7 +261,8 @@ $('nextYear').onclick=()=>{year=Math.min(2026,year+1);render();};
 $('filter').onchange=renderIssues;
 $('issues').addEventListener('change',e=>{const n=+e.target.dataset.check;if(!n)return;records[id(year,n)]={...record(year,n),owned:e.target.checked,reviewed:true};persist();render();});
 $('issues').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openEditor(+b.dataset.edit);});
-$('yearGrid').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b){year=+b.dataset.year;render();$('yearSelect').focus();}});
+$('yearGrid').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b){year=+b.dataset.year;render();$('yearSelect').focus();$('yearTitle').scrollIntoView({behavior:'smooth',block:'center'});}});
+$('backToOverview').onclick=()=>$('yearGrid').scrollIntoView({behavior:'smooth',block:'start'});
 $('closeModal').onclick=closeEditor;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeEditor();});
 $('imageFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return;if(f.size>12*1024*1024){alert('Bilden får vara högst 12 MB.');return;}const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);imageData=c.toDataURL('image/jpeg',.78);$('imageUrl').value='';showImage();};img.src=r.result;};r.readAsDataURL(f);};
 $('imageUrl').onchange=e=>{if(e.target.value.trim()){imageData=e.target.value.trim();showImage();}};
