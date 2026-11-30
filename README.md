@@ -10,6 +10,7 @@ Appen finns på [bamse-samlarregister.web.app](https://bamse-samlarregister.web.
 - Markera nummer som **äger**, **saknar** eller **ej bedömt**.
 - Registrera skick, beskrivning och egna uppgifter om utgivare, tryckformat och utgåvor eller varianter.
 - Jämföra katalogens originalomslag med ett eget foto. Saknade bilder visas med appens Bamse-reservbild.
+- Länka omslagsbilden mellan två nummer, till exempel för ett dubbelnummer som 4/5.
 - Se statistik över samlingen och kompletta årgångar.
 - Skriva ut listor och exportera eller importera en JSON-säkerhetskopia.
 
